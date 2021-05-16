@@ -218,7 +218,7 @@ p3 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = sample)) +
 
 cowplot::plot_grid(p1, p2, p3, nrow = 2, ncol=2)
 ```
-[[/vignettes/tSNE_plot.png]]
+![](https://github.com/Vivianstats/scINSIGHT/vignettes/tSNE_plot.png)
 
 Finally, we can print the length or dimension of some other slot.
 
