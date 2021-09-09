@@ -82,7 +82,7 @@ features = SelectIntegrationFeatures(object.list = data.list, nfeatures = 2000)
 
 # Obtain a list of processed matrices for scINSIGHT
 counts = lapply(data.list, function(x){
-  as.matrix(x@assays$RNA@data[features, ])
+  t(as.matrix(x@assays$RNA@data[features, ]))
 })
 ```
 
