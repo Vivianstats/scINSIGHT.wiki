@@ -67,12 +67,7 @@ below:
 library(Seurat)
 # Load a list of raw count matrices
 data.list = readRDS("real_count.rds")
-```
 
-`data.list` is a list of two gene expression samples with rows representing
-27998 genes.
-
-``` r
 data.list = lapply(1:length(data.list), function(i){
   # Initialize the Seurat object with the raw data
   x = CreateSeuratObject(counts = data.list[[i]], assay = "RNA")
@@ -92,7 +87,8 @@ counts = lapply(data.list, function(x){
 })
 ```
 
-In this example, the two samples are from the control or activation
+`counts` is a list of two gene expression samples with rows representing
+2000 genes. In this example, the two samples are from the control or activation
 conditions, respectively. Therefore, we can initialize the scINSIGHT
 object as follows:
 
