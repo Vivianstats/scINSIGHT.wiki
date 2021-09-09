@@ -59,14 +59,20 @@ scobj = create_scINSIGHT(norm.data = counts, condition = sim.condition)
 Now, we introduce how to initialize an scINSIGHT object with raw count
 data, using a list of two count matrices as an example. If users do not
 have preferred method, we recommend using Seurat to perform
-normalization and gene feature selection. Please see the example code
+normalization and gene feature selection. This dataset can be downloaded from 
+[here](https://rutgers.box.com/s/atwckw3rvmdels96whkqvjr38vf27tqg). Please see the example code
 below:
 
 ``` r
 library(Seurat)
 # Load a list of raw count matrices
 data.list = readRDS("real_count.rds")
+```
 
+`data.list` is a list of two gene expression samples with rows representing
+27998 genes.
+
+``` r
 data.list = lapply(1:length(data.list), function(i){
   # Initialize the Seurat object with the raw data
   x = CreateSeuratObject(counts = data.list[[i]], assay = "RNA")
@@ -82,7 +88,7 @@ features = SelectIntegrationFeatures(object.list = data.list, nfeatures = 2000)
 
 # Obtain a list of processed matrices for scINSIGHT
 counts = lapply(data.list, function(x){
-  t(as.matrix(x@assays$RNA@data[features, ]))
+  as.matrix(x@assays$RNA@data[features, ])
 })
 ```
 
