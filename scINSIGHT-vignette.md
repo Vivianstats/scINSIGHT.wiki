@@ -208,7 +208,7 @@ p3 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = sample)) +
 
 cowplot::plot_grid(p1, p2, p3, nrow = 2, ncol=2)
 ```
-[[https://github.com/Vivianstats/scINSIGHT/blob/master/vignettes/simulated.png]]
+[[https://github.com/Vivianstats/scINSIGHT/blob/master/vignettes/simulation.png]]
 
 For real data, the selected the selected `K` (number of common gene modules) is 9 and the selected `lda` (regularization parameters) is 0.1.
 
