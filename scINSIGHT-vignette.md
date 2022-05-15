@@ -82,12 +82,12 @@ to run the scINSIGHT algorithm, the key parameters include the
 following:
 
 -   *K*. An integer or vector specifying the candidate number(s) of
-    common gene pathways. The default value is `c(5, 7, 9, 11, 13, 15)`.
+    common gene modules. The default value is `c(5, 7, 9, 11, 13, 15)`.
     If input a vector, the function will select the optimal value as
     described in the manuscript.The selected K will be stored in
     `parameters[["K"]]`.
 -   *K_j*. Integer value specifying the number of condition-specific
-    gene pathways. We recommend a relative small number (defaults to 2)
+    gene modules. We recommend a relative small number (defaults to 2)
     to facilitate the interpretation of factorization results.
 -   *out.dir*. A character specifying the full path to a directory where
     intermediate results will be saved.
