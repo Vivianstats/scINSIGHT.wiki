@@ -179,7 +179,7 @@ celltype = unlist(lapply(1:length(sim.counts), function(i){
   lapply(1:ncol(sim.counts[[i]]), function(j){
     toupper(unlist(strsplit(colnames(sim.counts[[i]])[[j]], "[.]"))[[1]])})}))
 # Cluster results of each single cell
-clusters = unlist(sim.scobj$clusters)
+clusters = as.character(unlist(sim.scobj@clusters))
 
 library(Rtsne)
 # W2 is the normalized expression levels of common gene modules
