@@ -203,7 +203,7 @@ p1 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = celltype)) +
     guides(colour = guide_legend(override.aes = list(size=3)))
 
 p2 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = clusters)) +
-    geom_point(cex = .3, stroke = .3) + scale_color_brewer(palette="Set3") +
+    geom_point(cex = .3, stroke = .3) + scale_color_brewer(palette="Set2") +
     guides(colour = guide_legend(override.aes = list(size=3)))
 
 p3 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = condition)) +
