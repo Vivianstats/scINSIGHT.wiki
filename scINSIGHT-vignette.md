@@ -189,7 +189,7 @@ res_tsne = Rtsne(W2, dims = 2, check_duplicates = FALSE)
 
 da_tsne = data.frame(tSNE1 = res_tsne$Y[,1], tSNE2 = res_tsne$Y[,2],
                      sample = sample, condition = condition,
-                     celltype = celltype)
+                     celltype = celltype, clusters = clusters)
 ```
 
 Then, we can obtain the tSNE plots colored by sample, condition, clusters or cell type.
