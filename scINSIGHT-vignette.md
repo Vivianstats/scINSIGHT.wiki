@@ -161,6 +161,8 @@ print(length(sim.scobj@H))
     ## [1] 13 4977
     ## [1] 3
 
+The `clusters` slot is a list of integer vectors. Each vector represents cells' cluster results in one sample.
+
 The `norm.W_2` slot, a list containing the normalized expression levels of common gene modules in each sample, could be used for visualization and downstream analysis. For example,
 
 ``` r
@@ -176,6 +178,8 @@ condition = unlist(lapply(1:length(sim.counts), function(i){
 celltype = unlist(lapply(1:length(sim.counts), function(i){
   lapply(1:ncol(sim.counts[[i]]), function(j){
     toupper(unlist(strsplit(colnames(sim.counts[[i]])[[j]], "[.]"))[[1]])})}))
+# Cluster results of each single cell
+clusters = unlist(sim.scobj$clusters)
 
 library(Rtsne)
 # W2 is the normalized expression levels of common gene modules
@@ -198,15 +202,19 @@ p1 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = celltype)) +
     geom_point(cex = .3, stroke = .3) + scale_color_brewer(palette="Set1") +
     guides(colour = guide_legend(override.aes = list(size=3)))
 
-p2 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = condition)) +
+p2 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = clusters)) +
+    geom_point(cex = .3, stroke = .3) + scale_color_brewer(palette="Set3") +
+    guides(colour = guide_legend(override.aes = list(size=3)))
+
+p3 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = condition)) +
     geom_point(cex = .3, stroke = .3) + scale_color_brewer(palette="Dark2") +
     guides(colour = guide_legend(override.aes = list(size=3)))
 
-p3 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = sample)) +
+p4 <- ggplot(da_tsne, aes(x = tSNE1, y = tSNE2, color = sample)) +
     geom_point(cex = .3, stroke = .3) + scale_color_brewer(palette="Paired") +
     guides(colour = guide_legend(override.aes = list(size=3)))
 
-cowplot::plot_grid(p1, p2, p3, nrow = 2, ncol=2)
+cowplot::plot_grid(p1, p2, p3, p4, nrow = 2, ncol=2)
 ```
 [[https://github.com/Vivianstats/scINSIGHT/blob/master/vignettes/simulation.png]]
 
