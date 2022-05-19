@@ -192,7 +192,7 @@ da_tsne = data.frame(tSNE1 = res_tsne$Y[,1], tSNE2 = res_tsne$Y[,2],
                      celltype = celltype)
 ```
 
-Then, we can obtain the tSNE plots colored by sample, condition or cell type.
+Then, we can obtain the tSNE plots colored by sample, condition, clusters or cell type.
 
 ``` r
 library(ggplot2); theme_set(theme_classic())
